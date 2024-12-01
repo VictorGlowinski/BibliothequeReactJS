@@ -1,0 +1,81 @@
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur sombre avec transparence */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Assure que la modale est au-dessus du reste */
+  }
+  
+  .modalContent {
+    background-color: #ffffff; /* Fond blanc pour une meilleure lisibilité */
+    color: #333333; /* Texte noir ou gris foncé */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); /* Effet d'ombre douce */
+    width: 90%; /* Largeur par défaut */
+    max-width: 500px; /* Largeur maximale pour petits écrans */
+    text-align: left; /* Texte aligné à gauche pour des détails */
+    animation: fadeIn 0.3s ease-in-out; /* Animation à l'apparition */
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .modalContent h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #1e1cac; /* Couleur principale pour le titre */
+  }
+  
+  .modalContent table {
+    width: 100%;
+    border-collapse: collapse; /* Pas d'espace entre les bordures */
+    margin-top: 10px;
+  }
+  
+  .modalContent th,
+  .modalContent td {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #dddddd;
+  }
+  
+  .modalContent th {
+    font-weight: bold;
+    background-color: #f4f4f4; /* Fond gris clair pour les titres */
+  }
+  
+  .modalContent button {
+    margin-top: 20px;
+    padding: 10px 15px;
+    background-color: #1e1cac; /* Bouton avec la couleur principale */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .modalContent button:hover {
+    background-color: #14127a; /* Couleur plus sombre au survol */
+  }
+  
+  .modalOverlay[aria-hidden="true"] {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
