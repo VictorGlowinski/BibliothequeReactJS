@@ -125,4 +125,5 @@ Panier.propTypes = {
   })),
 };
 
+
 export default Panier;

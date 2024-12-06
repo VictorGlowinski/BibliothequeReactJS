@@ -105,53 +105,52 @@ const Livres = () => {
   //============================= Fonctionnalités de gestion des emprunts ===============================
   // Emprunter un livre
   const emprunter = (livre) => {
-    if (livre.disponibiliteEmprunt === 0) {
-      alert('Le livre est déjà emprunté.');
-      return;
-    }
+  if (livre.disponibiliteEmprunt === 0) {
+    alert('Le livre est déjà emprunté.');
+    return;
+  }
 
-    const dateEmprunt = new Date();
-    const dateRetour = new Date();
-    dateRetour.setDate(dateRetour.getDate() + 30); // Date de retour après 1 mois
+  const dateEmprunt = new Date();
+  const dateRetour = new Date();
+  dateRetour.setDate(dateRetour.getDate() + 30); // Date de retour après 1 mois
 
-    setEmprunts((prevEmprunts) => {
-      const livreExistant = prevEmprunts.find((item) => item.id === livre.id);
-      if (livreExistant) {
-        return prevEmprunts.map((item) =>
-          item.id === livre.id ? { ...item, count: item.count + 1, dateEmprunt: dateEmprunt.toISOString().split('T')[0], dateRetour: dateRetour.toISOString().split('T')[0] } : item
-        );
-      } else {
-        return [...prevEmprunts, { ...livre, count: 1, dateEmprunt: dateEmprunt.toISOString().split('T')[0], dateRetour: dateRetour.toISOString().split('T')[0] }];
-      }
+  // Mettre à jour les emprunts
+  const updatedEmprunts = [...emprunts];
+  const livreExistant = updatedEmprunts.find((item) => item.id === livre.id);
+  if (livreExistant) {
+    livreExistant.count += 1;
+    livreExistant.dateEmprunt = dateEmprunt.toISOString().split('T')[0];
+    livreExistant.dateRetour = dateRetour.toISOString().split('T')[0];
+  } else {
+    updatedEmprunts.push({
+      ...livre,
+      count: 1,
+      dateEmprunt: dateEmprunt.toISOString().split('T')[0],
+      dateRetour: dateRetour.toISOString().split('T')[0],
     });
+  }
 
-    // Réduire la disponilité du livre
-    setLivres((prevLivres) =>
-      prevLivres.map((item) =>
-        item.id === livre.id ? { ...item, disponibiliteEmprunt: 0} : item
-      )
-    );
-  };
+  setEmprunts(updatedEmprunts);
+
+  // Mettre à jour la disponibilité du livre
+  const updatedLivres = livres.map((item) =>
+    item.id === livre.id ? { ...item, disponibiliteEmprunt: 0 } : item
+  );
+
+  setLivres(updatedLivres);
+
+  // Synchroniser le `localStorage` après les mises à jour des états
+  setTimeout(() => {
+    localStorage.setItem('emprunts', JSON.stringify(updatedEmprunts));
+    localStorage.setItem('livres', JSON.stringify(updatedLivres));
+  }, 0);
+
+  alert('Le livre a été emprunté.');
+};
+
 
   // Rendre un livre
-  const rendre = (livreId) => {
-    const livre = emprunts.find((item) => item.id === livreId);
-    setEmprunts((prevEmprunts) => prevEmprunts.filter((livre) => livre.id !== livreId));
-    setLivres((prevLivres) =>
-      prevLivres.map((item) =>
-        item.id === livre.id ? { ...item, disponibiliteEmprunt: 1} : item
-      )
-    );
-  };
-
-  // Prolonger la date de retour d'un livre
-  const prolonger = (livreId, newDateRetour) => {
-    setEmprunts((prevEmprunts) =>
-      prevEmprunts.map((livre) =>
-        livre.id === livreId ? { ...livre, dateRetour: newDateRetour } : livre
-      )
-    );
-  };
+  
 
   //====================================================================================================
   //============================= Fonctionnalités de rafraîchissement de la liste =======================
@@ -244,9 +243,6 @@ const Livres = () => {
       </table>
 
       
-
-      <h2>Emprunts</h2>
-      <Emprunt emprunts={emprunts} rendre={rendre} prolonger={prolonger} />
     </>
   );
 };
