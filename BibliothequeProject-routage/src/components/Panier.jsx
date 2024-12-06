@@ -3,10 +3,16 @@ import PropTypes from 'prop-types';
 
 const Panier = () => {
   const [panier, setPanier] = useState([]);
+  const [livres, setLivres] = useState([]);
 
   useEffect(() => {
     const panierLocal = localStorage.getItem('panier');
     setPanier(panierLocal ? JSON.parse(panierLocal) : []);
+  }, []);
+
+  useEffect(() => {
+    const livresLocal = localStorage.getItem('livres');
+    setLivres(livresLocal ? JSON.parse(livresLocal) : []);
   }, []);
 
   const total = panier.reduce((acc, livre) => acc + livre.prix * livre.count, 0);
@@ -29,6 +35,20 @@ const Panier = () => {
     setPanier([]);
     localStorage.setItem('panier', JSON.stringify([]));
     alert("Merci pour votre achat!");
+    // soustraire le stock des livres achetés
+    const nouveauLivres = livres.map(livre => {
+      const livrePanier = panier.find(item => item.id === livre.id);
+      if (livrePanier) {
+        return { ...livre, stock: livre.stock - livrePanier.count };
+      }
+      return livre;
+    });
+
+    setLivres(nouveauLivres);
+
+    localStorage.setItem('livres', JSON.stringify(nouveauLivres));
+
+    
   };
 
   if (panier.length === 0) {

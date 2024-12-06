@@ -76,6 +76,10 @@ const Livres = () => {
   //============================= Fonctionnalités de gestion du panier =================================
   // Ajouter un livre au panier
   const ajouterAuPanier = (livre) => {
+    if (livre.stock === 0) {
+      alert('Le livre est en rupture de stock.');
+      return;
+    }
     const panierLocal = localStorage.getItem('panier');
     const panier = panierLocal ? JSON.parse(panierLocal) : [];
     
