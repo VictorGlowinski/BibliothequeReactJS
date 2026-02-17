@@ -1,0 +1,43 @@
+nav {
+    background-color: #333; /* Couleur de fond de la barre de navigation */
+    padding: 10px 20px; /* Espacement intérieur */
+    display: flex;
+    justify-content: center; /* Centrer les éléments */
+    align-items: center; /* Aligner verticalement les éléments */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre discrète */
+    position: sticky; /* Rendre la barre de navigation sticky */
+    top: 0; /* Positionner la barre tout en haut */
+    width: 100%; /* S'assurer que la barre prend toute la largeur */
+    z-index: 1000; /* Placer la barre au-dessus des autres éléments */
+}
+
+ul {
+    list-style: none; /* Supprime les puces des éléments de liste */
+    display: flex; /* Affichage en ligne */
+    gap: 20px; /* Espacement entre les éléments */
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    margin: 0;
+}
+
+a {
+    text-decoration: none; /* Supprime le soulignement des liens */
+    color: white; /* Couleur du texte */
+    font-size: 16px; /* Taille de la police */
+    padding: 8px 16px; /* Espacement intérieur des liens */
+    border-radius: 4px; /* Coins arrondis */
+    transition: background-color 0.3s ease; /* Animation douce sur hover */
+}
+
+a:hover {
+    background-color: #575757; /* Couleur de fond au survol */
+    color: #ddd; /* Couleur du texte au survol */
+}
+
+a.active {
+    background-color: #007bff; /* Couleur pour le lien actif */
+    color: white;
+}
